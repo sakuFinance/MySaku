@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Transaksi</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body class="pakai-sidebar">
+
+    <div class="tata-letak-sidebar">
+       <nav class="menu-nav">
+            <a href="dashboard.html"><i class="bx bx-home-alt-2"></i><span> Dashboard</span></a>
+            <a href="catat.html"><i class="bx bx-transfer-alt"></i><span> Data Transaksi</span></a>
+            <a href="riwayat.html"><i class="bx bx-bar-chart-alt-2"></i><span> Laporan</span></a>
+            <a href="anggaran.html"><i class="bx bx-target-lock"></i><span> Anggaran</span></a>
+            <a href="profil.html"><i class="bx bx-user"></i><span> Profil</span></a>
+        </nav>
+
+        <div class="area-konten-utama">
+            <div id="wadah-utama">
+                <header id="kepala-web">
+                    <div class="isi-kepala">
+                        <div class="judul-kepala">
+                            <h1>Laporan</h1>
+                            <p class="ket-saldo">Halaman Riwayat Transaksi Lengkap</p>
+                        </div>
+
+                        <div class="wadah-profil-akun">
+                            <button type="button" id="tombol-profil-bulet" class="tombol-profil-bulet" onclick="toggleMenuProfil(event)" title="Akun & Profil">
+                             <span id="inisial-profil">?</span>
+                             </button>
+                             <span id="sapaan-profil" class="badge-rasio-profil">hi, tamu</span>
+
+                            <div id="popover-profil" class="popover-profil">
+                                <div class="header-popover-profil">
+                                    <span id="status-akun" class="teks-bantu"></span>
+                                    <button type="button" class="tombol-tutup-popover" onclick="tutupMenuProfil()">✕</button>
+                                </div>
+                                <div id="kartu-akun-aktif" class="kartu-akun-aktif"></div>
+                                <div><button type="button" id="tombol-logout" class="item-aksi-popover tombol-logout-popover" onclick="prosesLogout()" style="display: none;">Logout</button> </div>
+                                <div id="daftar-akun-tersimpan" class="daftar-akun-tersimpan"></div>
+                                <div class="aksi-popover-profil">
+                                    <a href="register.html" class="item-aksi-popover">+ Tambahkan akun lainnya</a>
+                                    <a href="index.html" class="item-aksi-popover">Masuk dengan akun lain</a>
+                                    <button type="button" class="item-aksi-popover tombol-logout-popover" onclick="hapusAkunAktif()">Hapus akun aktif</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <section id="bagian-tabel" class="kotak-panel">
+                    <h2>Laporan</h2>
+                    <p class="teks-bantu">
+                        <a href="dashboard.html" class="tautan-kembali">← Kembali ke Dashboard</a>
+                    </p>
+                    <div class="wadah-filter-riwayat">
+                        <label for="filter-jenis">Filter Jenis:</label>
+                        <select id="filter-jenis" onchange="perbaruiTampilan()">
+                            <option value="semua">Semua Jenis</option>
+                            <option value="masuk">Pemasukan</option>
+                            <option value="keluar">Pengeluaran</option>
+                        </select>
+
+                        <label for="filter-kategori">Filter Kategori:</label>
+                        <select id="filter-kategori" onchange="perbaruiTampilan()">
+                            <option value="semua">Semua Kategori</option>
+                            <option value="Makanan">Makanan & Minuman</option>
+                            <option value="Transportasi">Transportasi</option>
+                            <option value="Kuliah">Kebutuhan Kuliah</option>
+                            <option value="Uang Saku">Uang Saku / Gaji</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                    <table class="tabel-data">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Tanggal</th>
+                                <th>Jenis</th>
+                                <th>Kategori</th>
+                                <th>Keterangan</th>
+                                <th>Nominal</th>
+                                <th class="kolom-aksi">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="isi-tabel">
+                            <tr>
+                                <td colspan="7" class="tengah">Belum ada data transaksi.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <footer id="kaki-web">
+                    <p>Projek Akhir Pemrograman Web Dasar - Bagas Saputra [227] </p>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="script.js"></script>
+</body>
+</html>

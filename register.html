@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Akun - MySaku</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body class="halaman-autentikasi mode-kartu-bersih">
+
+    <div class="bungkus-autentikasi">
+        <div class="kartu-autentikasi">
+            <div class="header-kartu-bersih">
+                <div class="merek-kartu-bersih">
+                    <span class="ikon-merek-bersih"><i class="bx bx-wallet"></i></span>
+                    <span class="nama-merek-bersih">MySaku</span>
+                </div>
+                <p class="subjudul-kartu-bersih">Mulai kelola keuanganmu dengan lebih mudah!</p>
+            </div>
+
+            <div class="badan-autentikasi">
+                <form name="formRegister" onsubmit="prosesRegister(); return false;">
+                    <div class="grup-field-bersih">
+                        <label for="reg-nama">Nama Lengkap</label>
+                        <input type="text" id="reg-nama" name="reg-nama" placeholder="Masukkan nama lengkap">
+                    </div>
+
+                    <div class="grup-field-bersih">
+                        <label for="reg-username">Username</label>
+                        <input type="text" id="reg-username" name="reg-username" placeholder="Masukkan username">
+                    </div>
+
+                   <div class="grup-field-bersih">
+                    <label for="reg-password">Password</label>
+                    <div style="position: relative; display: flex; align-items: center;">
+                    <input type="password" id="reg-password" name="reg-password" placeholder="Minimal 8 karakter" style="padding-right: 40px;">
+                    <button type="button" onclick="toggleLihatPassword('reg-password', 'ikon-reg-pass')" aria-label="Tampilkan atau sembunyikan password" style="position: absolute; right: 10px; background: transparent; border: none; color: #475569; cursor: pointer; font-size: 18px; padding: 4px; display: inline-flex; align-items: center;">
+                    <i id="ikon-reg-pass" class="bx bx-hide"></i>
+                </button>
+            </div>
+        </div>
+
+                    <div class="grup-field-bersih">
+                    <label for="reg-konfirmasi">Konfirmasi Password</label>
+                    <div style="position: relative; display: flex; align-items: center;">
+                    <input type="password" id="reg-konfirmasi" name="reg-konfirmasi" placeholder="Ulangi password" style="padding-right: 40px;">
+                    <button type="button" onclick="toggleLihatPassword('reg-konfirmasi', 'ikon-reg-konf')" aria-label="Tampilkan atau sembunyikan konfirmasi password" style="position: absolute; right: 10px; background: transparent; border: none; color: #475569; cursor: pointer; font-size: 18px; padding: 4px; display: inline-flex; align-items: center;">
+                    <i id="ikon-reg-konf" class="bx bx-hide"></i>
+                </button>
+            </div>
+        </div>
+
+                    <button type="submit" class="tombol-penuh-bersih">Buat Akun</button>
+                </form>
+
+                <p class="teks-bantuan-autentikasi">
+                    Sudah punya akun? <a href="index.html" class="tautan-autentikasi">Login di sini</a>
+                </p>
+                <p id="status-akun" class="status-autentikasi"></p>
+            </div>
+        </div>
+
+        <footer class="footer-autentikasi-bersih">
+            © 2026 MySaku. All rights reserved.
+        </footer>
+    </div>
+
+    <script type="text/javascript" src="script.js"></script>
+</body>
+</html>

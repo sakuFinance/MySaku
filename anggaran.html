@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anggaran & Target - MySaku</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body class="pakai-sidebar">
+
+    <div class="tata-letak-sidebar">
+        <nav class="menu-nav">
+            <a href="dashboard.html"><i class="bx bx-home-alt-2"></i><span> Dashboard</span></a>
+            <a href="catat.html"><i class="bx bx-transfer-alt"></i><span> Data Transaksi</span></a>
+            <a href="riwayat.html"><i class="bx bx-bar-chart-alt-2"></i><span> Laporan</span></a>
+            <a href="anggaran.html"><i class="bx bx-target-lock"></i><span> Anggaran</span></a>
+            <a href="profil.html"><i class="bx bx-user"></i><span> Profil</span></a>
+        </nav>
+
+        <div class="area-konten-utama">
+            <div id="wadah-utama">
+                <header id="kepala-web">
+                    <div class="isi-kepala">
+                        <div class="judul-kepala">
+                            <h1>Anggaran & Target Tabungan</h1>
+                            <p class="ket-saldo">Atur Batas Pengeluaran per Kategori & Target Tabungan</p>
+                        </div>
+
+                        <div class="wadah-profil-akun">
+                            <button type="button" id="tombol-profil-bulet" class="tombol-profil-bulet" onclick="toggleMenuProfil(event)" title="Akun & Profil">
+                                <span id="inisial-profil">?</span>
+                            </button>
+                            <span id="sapaan-profil" class="badge-rasio-profil">hi, tamu</span>
+
+                            <div id="popover-profil" class="popover-profil">
+                                <div class="header-popover-profil">
+                                    <span id="status-akun" class="teks-bantu"></span>
+                                    <button type="button" class="tombol-tutup-popover" onclick="tutupMenuProfil()">✕</button>
+                                </div>
+                                <div id="kartu-akun-aktif" class="kartu-akun-aktif"></div>
+                                <div><button type="button" id="tombol-logout" class="item-aksi-popover tombol-logout-popover" onclick="prosesLogout()" style="display: none;">Logout</button></div>
+                                <div id="daftar-akun-tersimpan" class="daftar-akun-tersimpan"></div>
+                                <div class="aksi-popover-profil">
+                                    <a href="register.html" class="item-aksi-popover">+ Tambahkan akun lainnya</a>
+                                    <a href="index.html" class="item-aksi-popover">Masuk dengan akun lain</a>
+                                    <button type="button" class="item-aksi-popover tombol-logout-popover" onclick="hapusAkunAktif()">Hapus akun aktif</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <section id="bagian-anggaran-target" class="kotak-panel">
+                    <h2>Pengaturan Anggaran & Target</h2>
+                    <p class="teks-bantu">Isi nilai 0 lalu simpan untuk menghapus batas kategori atau target tabungan</p>
+
+                    <div class="baris-dua-kolom" style="margin-top: 12px; margin-bottom: 18px;">
+                        <div class="kolom-kiri">
+                            <form name="formAnggaranKategori" onsubmit="simpanBatasKategori(); return false;">
+                                <p>
+                                    <label for="anggaran-kategori">Kategori Pengeluaran:</label><br>
+                                    <select id="anggaran-kategori" name="anggaran-kategori" onchange="isiFormAnggaran()">
+                                        <option value="Makanan">Makanan & Minuman</option>
+                                        <option value="Transportasi">Transportasi</option>
+                                        <option value="Kuliah">Kebutuhan Kuliah</option>
+                                        <option value="Lainnya">Lainnya</option>
+                                    </select>
+                                </p>
+
+                                <p>
+                                    <label for="batas-kategori">Batas Anggaran Kategori (Rp):</label><br>
+                                    <input type="number" id="batas-kategori" name="batas-kategori" min="0" placeholder="Contoh: 500000">
+                                </p>
+
+                                <p>
+                                    <button type="submit" class="tombol-utama">Simpan Batas Kategori</button>
+                                    <button type="button" class="tombol-hapus" onclick="hapusBatasKategori()">Hapus Batas</button>
+                                </p>
+                            </form>
+                        </div>
+
+                        <div class="kolom-kanan">
+                            <form name="formTargetTabungan" onsubmit="simpanTargetTabungan(); return false;">
+                                <p>
+                                    <label for="input-target-tabungan">Target Tabungan (Rp):</label><br>
+                                    <input type="number" id="input-target-tabungan" name="input-target-tabungan" min="0" placeholder="Contoh: 2000000">
+                                </p>
+
+                                <p>
+                                    <button type="submit" class="tombol-utama">Simpan Target Tabungan</button>
+                                    <button type="button" class="tombol-hapus" onclick="hapusTargetTabungan()">Hapus Target</button>
+                                </p>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div id="wadah-progres-target">
+                        <p class="tengah">Belum ada target tabungan atau batas anggaran yang diatur.</p>
+                    </div>
+                </section>
+
+                <footer id="kaki-web">
+                    <p>Projek Akhir Pemrograman Web Dasar - Bagas Saputra [227] </p>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catat Transaksi</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body class="pakai-sidebar">
+
+    <div class="tata-letak-sidebar">
+        <nav class="menu-nav">
+            <a href="dashboard.html"><i class="bx bx-home-alt-2"></i><span> Dashboard</span></a>
+            <a href="catat.html"><i class="bx bx-transfer-alt"></i><span> Data Transaksi</span></a>
+            <a href="riwayat.html"><i class="bx bx-bar-chart-alt-2"></i><span> Laporan</span></a>
+            <a href="anggaran.html"><i class="bx bx-target-lock"></i><span> Anggaran</span></a>
+            <a href="profil.html"><i class="bx bx-user"></i><span> Profil</span></a>
+        </nav>
+
+
+        <div class="area-konten-utama">
+            <div id="wadah-utama">
+                <header id="kepala-web">
+                    <div class="isi-kepala">
+                        <div class="judul-kepala">
+                            <h1>Data Transaksi</h1>
+                            <p class="ket-saldo">Form Catat Transaksi, Tabel & Diagram Batang Kategori</p>
+                        </div>
+
+                        <div class="wadah-profil-akun">
+                            <button type="button" id="tombol-profil-bulet" class="tombol-profil-bulet" onclick="toggleMenuProfil(event)" title="Akun & Profil">
+                             <span id="inisial-profil">?</span>
+                             </button>
+                             <span id="sapaan-profil" class="badge-rasio-profil">hi, tamu</span>
+
+                            <div id="popover-profil" class="popover-profil">
+                                <div class="header-popover-profil">
+                                    <span id="status-akun" class="teks-bantu"></span>
+                                    <button type="button" class="tombol-tutup-popover" onclick="tutupMenuProfil()">✕</button>
+                                </div>
+                                <div id="kartu-akun-aktif" class="kartu-akun-aktif"></div>
+                                <div><button type="button" id="tombol-logout" class="item-aksi-popover tombol-logout-popover" onclick="prosesLogout()" style="display: none;">Logout</button> </div>
+                                <div id="daftar-akun-tersimpan" class="daftar-akun-tersimpan"></div>
+                                <div class="aksi-popover-profil">
+                                    <a href="register.html" class="item-aksi-popover">+ Tambahkan akun lainnya</a>
+                                    <a href="index.html" class="item-aksi-popover">Masuk dengan akun lain</a>
+                                     <button type="button" class="item-aksi-popover tombol-logout-popover" onclick="hapusAkunAktif()">Hapus akun aktif</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="baris-dua-kolom">
+                    <div class="kolom-kiri">
+                        <section id="bagian-form" class="kotak-panel">
+                            <h2>Form Catat Transaksi</h2>
+                            <form name="formTransaksi" onsubmit="tambahTransaksi(); return false;">
+                                <p>
+                                    <label for="jenis">Jenis Transaksi:</label><br>
+                                    <select id="jenis" name="jenis" onchange="infoJenis()">
+                                        <option value="masuk">Pemasukan</option>
+                                        <option value="keluar">Pengeluaran</option>
+                                    </select>
+                                    <span id="info-jenis" class="teks-bantu">Pilih jenis arus kas.</span>
+                                </p>
+
+                                <p>
+                                    <label for="nominal">Nominal (Rp):</label><br>
+                                    <input type="number" id="nominal" name="nominal" min="1" placeholder="Contoh: 25000">
+                                </p>
+
+                                <p>
+                                    <label for="keterangan">Keterangan:</label><br>
+                                    <input type="text" id="keterangan" name="keterangan" placeholder="Contoh: Uang saku atau makan siang">
+                                </p>
+
+                                <p>
+                                    <label for="kategori">Kategori:</label><br>
+                                    <select id="kategori" name="kategori">
+                                        <option value="Makanan">Makanan & Minuman</option>
+                                        <option value="Transportasi">Transportasi</option>
+                                        <option value="Kuliah">Kebutuhan Kuliah</option>
+                                        <option value="Uang Saku">Uang Saku / Gaji</option>
+                                        <option value="Lainnya">Lainnya</option>
+                                    </select>
+                                </p>
+
+                                <p>
+                                    <label for="tanggal">Tanggal:</label><br>
+                                    <input type="date" id="tanggal" name="tanggal">
+                                </p>
+
+                            <p>
+                                <button type="submit" id="tombol-simpan-transaksi" class="tombol-utama">Simpan Transaksi</button>
+                                <button type="button" id="tombol-batal-edit" class="tombol-netral" onclick="batalEditTransaksi()" style="display: none;">Batal Edit</button>
+                                <input type="button" value="Hapus Semua Data" class="tombol-hapus" onclick="hapusSemua()">
+                                <input type="reset" value="Reset Form" class="tombol-netral" onclick="batalEditTransaksi()">
+                            </p>
+                            </form>
+                        </section>
+                    </div>
+
+                    <div class="kolom-kanan">
+                        <section id="bagian-tabel-catat" class="kotak-panel">
+                            <h2>Daftar Transaksi</h2>
+                            <table class="tabel-data">
+                                <thead>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Tanggal</th>
+                                        <th>Jenis</th>
+                                        <th>Kategori</th>
+                                        <th>Keterangan</th>
+                                        <th>Nominal</th>
+                                        <th class="kolom-aksi">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="isi-tabel">
+                                    <tr>
+                                        <td colspan="7" class="tengah">Belum ada data transaksi.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </section>
+                    </div>
+                </div>
+
+                <section id="bagian-grafik-kategori" class="kotak-panel">
+                    <h2>Diagram Batang per Kategori</h2>
+                    <p class="teks-bantu">Persentase nominal berdasarkan kategori pemasukan & pengeluaran</p>
+                    <div id="wadah-grafik-kategori">
+                        <p class="tengah">Belum ada data untuk ditampilkan pada grafik.</p>
+                    </div>
+                </section>
+
+                <footer id="kaki-web">
+                    <p>Projek Akhir Pemrograman Web Dasar - Bagas Saputra [227] </p>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="script.js"></script>
+</body>
+</html>

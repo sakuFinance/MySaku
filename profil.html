@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil & Data - MySaku</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body class="pakai-sidebar">
+
+    <div class="tata-letak-sidebar">
+        <nav class="menu-nav">
+            <a href="dashboard.html"><i class="bx bx-home-alt-2"></i><span> Dashboard</span></a>
+            <a href="catat.html"><i class="bx bx-transfer-alt"></i><span> Data Transaksi</span></a>
+            <a href="riwayat.html"><i class="bx bx-bar-chart-alt-2"></i><span> Laporan</span></a>
+            <a href="anggaran.html"><i class="bx bx-target-lock"></i><span> Anggaran</span></a>
+            <a href="profil.html"><i class="bx bx-user"></i><span> Profil</span></a>
+        </nav>
+
+        <div class="area-konten-utama">
+            <div id="wadah-utama">
+                <header id="kepala-web">
+                    <div class="isi-kepala">
+                        <div class="judul-kepala">
+                            <h1>Profil & Kelola Data</h1>
+                            <p class="ket-saldo">Informasi Akun Aktif, Daftar Akun & Cadangan Data</p>
+                        </div>
+
+                        <div class="wadah-profil-akun">
+                            <button type="button" id="tombol-profil-bulet" class="tombol-profil-bulet" onclick="toggleMenuProfil(event)" title="Akun & Profil">
+                                <span id="inisial-profil">?</span>
+                            </button>
+                            <span id="sapaan-profil" class="badge-rasio-profil">hi, tamu</span>
+
+                            <div id="popover-profil" class="popover-profil">
+                                <div class="header-popover-profil">
+                                    <span id="status-akun" class="teks-bantu"></span>
+                                    <button type="button" class="tombol-tutup-popover" onclick="tutupMenuProfil()">✕</button>
+                                </div>
+                                <div id="kartu-akun-aktif" class="kartu-akun-aktif"></div>
+                                <div><button type="button" id="tombol-logout" class="item-aksi-popover tombol-logout-popover" onclick="prosesLogout()" style="display: none;">Logout</button></div>
+                                <div id="daftar-akun-tersimpan" class="daftar-akun-tersimpan"></div>
+                                <div class="aksi-popover-profil">
+                                    <a href="register.html" class="item-aksi-popover">+ Tambahkan akun lainnya</a>
+                                    <a href="index.html" class="item-aksi-popover">Masuk dengan akun lain</a>
+                                    <button type="button" class="item-aksi-popover tombol-logout-popover" onclick="hapusAkunAktif()">Hapus akun aktif</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="baris-dua-kolom">
+                    <div class="kolom-kiri">
+                        <section class="kotak-panel">
+                            <h2>Profil Akun Aktif</h2>
+                            <div id="detail-profil-halaman" style="margin-top: 10px;">
+                                <p class="teks-bantu">Memuat data akun...</p>
+                            </div>
+                            <p style="margin-top: 14px;">
+                                <a href="register.html" class="tombol-utama" style="display: inline-block; text-decoration: none;">+ Tambah Akun</a>
+                                <button type="button" class="tombol-hapus" onclick="hapusAkunAktif()">Hapus Akun Aktif</button>
+                            </p>
+                        </section>
+                    </div>
+
+                    <div class="kolom-kanan">
+                        <section class="kotak-panel">
+                            <h2>Daftar Akun Tersimpan</h2>
+                            <div id="daftar-akun-halaman" style="margin-top: 10px;">
+                                <p class="teks-bantu">Memuat daftar akun...</p>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+                <section class="kotak-panel" style="margin-top: 16px;">
+                    <h2>Cadangan Data & Cetak</h2>
+                    <p class="teks-bantu">Salin/unduh JSON data transaksi & anggaran, muat ulang JSON, atau cetak halaman ini</p>
+                    <p style="margin-top: 12px;">
+                        <button type="button" class="tombol-utama" onclick="eksporDataJSON()">Unduh Backup JSON</button>
+                        <button type="button" class="tombol-netral" onclick="window.print()">Cetak Halaman</button>
+                    </p>
+                    <p style="margin-top: 10px;">
+                        <label for="teks-impor-json">Impor Data JSON:</label><br>
+                        <textarea id="teks-impor-json" rows="4" style="width: 100%; max-width: 100%; padding: 8px 10px; border-radius: 4px; border: 1px solid #94a3b8; margin-top: 4px; background-color: #ffffff; color: #111827;" placeholder='Tempel isi JSON backup di sini...'></textarea>
+                    </p>
+                    <p>
+                        <button type="button" class="tombol-utama" onclick="imporDataJSON()">Impor Data dari JSON</button>
+                    </p>
+                </section>
+
+                <footer id="kaki-web">
+                    <p>Projek Akhir Pemrograman Web Dasar - Bagas Saputra [227] </p>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="script.js"></script>
+</body>
+</html>

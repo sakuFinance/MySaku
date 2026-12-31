@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk - MySaku</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body class="halaman-autentikasi mode-kartu-bersih">
+
+    <div class="bungkus-autentikasi">
+        <div class="kartu-autentikasi">
+            <div class="header-kartu-bersih">
+                <div class="merek-kartu-bersih">
+                    <span class="ikon-merek-bersih"><i class="bx bx-wallet"></i></span>
+                    <span class="nama-merek-bersih">MySaku</span>
+                </div>
+                <p class="subjudul-kartu-bersih">Selamat datang!</p>
+            </div>
+
+            <div class="badan-autentikasi">
+                <form name="formLogin" onsubmit="prosesLogin(); return false;">
+                    <div class="grup-field-bersih">
+                        <label for="login-username">Username</label>
+                        <input type="text" id="login-username" name="login-username" placeholder="Masukkan username">
+                    </div>
+
+                    <div class="grup-field-bersih">
+                        <label for="login-password">Password</label>
+                        <div style="position: relative; display: flex; align-items: center;">
+                        <input type="password" id="login-password" name="login-password" placeholder="Masukkan password" style="padding-right: 40px;">
+                        <button type="button" onclick="toggleLihatPassword('login-password', 'ikon-login-pass')" aria-label="Tampilkan atau sembunyikan password" style="position: absolute; right: 10px; background: transparent; border: none; color: #475569; cursor: pointer; font-size: 18px; padding: 4px; display: inline-flex; align-items: center;">
+                        <i id="ikon-login-pass" class="bx bx-hide"></i>
+                </button>
+            </div>
+        </div>
+
+                    <div class="opsi-bawah-autentikasi">
+                        <label class="label-ingat-saya" for="login-ingat">
+                            <input type="checkbox" id="login-ingat" name="login-ingat">
+                            <span>Ingat saya</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="tombol-penuh-bersih">Login</button>
+                </form>
+
+                <p class="teks-bantuan-autentikasi">
+                    Belum punya akun? <a href="register.html" class="tautan-autentikasi">Daftar sekarang</a>
+                </p>
+                <p id="status-akun" class="status-autentikasi"></p>
+            </div>
+        </div>
+
+        <footer class="footer-autentikasi-bersih">
+            © 2026 MySaku. All rights reserved.
+        </footer>
+    </div>
+
+    <script type="text/javascript" src="script.js"></script>
+</body>
+</html>
